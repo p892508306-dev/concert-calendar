@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>全台演唱會行事曆</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="演唱會行事曆">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Crect width='180' height='180' rx='40' fill='%234F46E5'/%3E%3Ctext x='90' y='122' font-size='96' text-anchor='middle'%3E%F0%9F%8E%A4%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E5%85%A8%E5%8F%B0%E6%BC%94%E5%94%B1%E6%9C%83%E8%A1%8C%E4%BA%8B%E6%9B%86%22%2C%22short_name%22%3A%22%E6%BC%94%E5%94%B1%E6%9C%83%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F4F5F7%22%2C%22theme_color%22%3A%22%23ffffff%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2527%2520width%253D%2527192%2527%2520height%253D%2527192%2527%253E%253Crect%2520width%253D%2527192%2527%2520height%253D%2527192%2527%2520rx%253D%252740%2527%2520fill%253D%2527%25234F46E5%2527%252F%253E%253Ctext%2520x%253D%252796%2527%2520y%253D%2527132%2527%2520font-size%253D%2527104%2527%2520text-anchor%253D%2527middle%2527%253E%25F0%259F%258E%25A4%253C%252Ftext%253E%253C%252Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F5F7;--card:#FFFFFF;--line:#EAECEF;
+  --text:#1A1D24;--sub:#6B7280;--faint:#9AA0AA;
+  --accent:#4F46E5;--accent-soft:#EEEDFC;
+  --on:#16A34A;--on-bg:#E7F6ec;--soon:#2563EB;--soon-bg:#E6EEFE;
+  --chk:#D97706;--chk-bg:#FCF0DD;--tba:#94A3B8;--tba-bg:#EFF1F4;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'Noto Sans TC',-apple-system,"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  background:var(--bg);color:var(--text);min-height:100vh;
+  padding-bottom:calc(48px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased;
+}
+header{padding:calc(22px + env(safe-area-inset-top)) 20px 6px;max-width:720px;margin:0 auto}
+.eyebrow{font-size:11px;letter-spacing:.22em;color:var(--accent);font-weight:700}
+h1{font-weight:900;font-size:clamp(24px,6.5vw,34px);line-height:1.15;margin:5px 0 7px;letter-spacing:-.01em}
+.meta{font-size:12px;color:var(--sub);line-height:1.65}
+.meta b{color:var(--accent);font-weight:700}
+
+/* tabs：segmented control */
+.tabs{position:sticky;top:0;z-index:30;background:rgba(244,245,247,.85);backdrop-filter:blur(10px);padding:10px 20px 6px}
+.tabs-inner{max-width:720px;margin:0 auto;display:flex;gap:4px;background:#E9EBEF;padding:4px;border-radius:12px}
+.tab{flex:1;border:none;background:transparent;color:var(--sub);font-family:inherit;font-size:14px;font-weight:700;padding:9px 6px;border-radius:9px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;transition:.18s}
+.tab.active{background:var(--card);color:var(--accent);box-shadow:0 1px 3px rgba(16,24,40,.12)}
+.tab .n{font-size:11px;background:var(--accent);color:#fff;border-radius:999px;padding:1px 7px;min-width:18px;line-height:1.5}
+.tab:not(.active) .n{background:#CBD0D8;color:#fff}
+
+/* 篩選 */
+.filters{position:sticky;top:57px;z-index:20;background:rgba(244,245,247,.9);backdrop-filter:blur(10px);padding:6px 20px 12px;border-bottom:1px solid var(--line)}
+.filters-inner{max-width:720px;margin:0 auto}
+.search{width:100%;padding:11px 15px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px;margin-bottom:10px;font-family:inherit}
+.search::placeholder{color:var(--faint)}
+.search:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.chip-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.chip-label{font-size:11px;color:var(--faint);letter-spacing:.1em;min-width:30px;font-weight:700}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;padding:6px 13px;font-size:13px;cursor:pointer;font-family:inherit;font-weight:500;transition:.15s}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.count{font-size:12px;color:var(--faint);margin-top:10px;font-weight:500}
+.count b{color:var(--accent);font-weight:700}
+
+main{max-width:720px;margin:0 auto;padding:8px 20px}
+.month-head{display:flex;align-items:center;gap:12px;margin:22px 2px 12px}
+.month-head .m{font-weight:900;font-size:16px;color:var(--text);white-space:nowrap;letter-spacing:-.01em}
+.month-head .rule{flex:1;height:1px;background:var(--line)}
+
+/* 卡片 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card.watch{border-color:#F9A8D4;box-shadow:0 0 0 1.5px #F9A8D4,var(--shadow)}
+.wbadge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:7px;background:#FCE7F3;color:#DB2777;white-space:nowrap}
+.card-top{display:flex;gap:13px}
+.date{flex:0 0 56px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--accent-soft);border-radius:12px;padding:9px 4px;text-align:center}
+.date .mo{font-size:11px;font-weight:700;color:var(--accent)}
+.date .dd{font-size:20px;font-weight:900;color:var(--accent);line-height:1.1;margin:1px 0;letter-spacing:-.02em}
+.date .wd{font-size:10.5px;color:var(--accent);opacity:.75}
+.head{flex:1;min-width:0}
+.title-row{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.artist{font-weight:700;font-size:16px;line-height:1.35;letter-spacing:-.01em}
+.star{flex:0 0 auto;background:none;border:none;cursor:pointer;font-size:20px;line-height:1;padding:0 0 0 4px;color:#D1D5DB;transition:.15s}
+.star.on{color:#EF4444}
+.venue{font-size:13px;color:var(--sub);margin-top:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:7px;white-space:nowrap}
+.badge.on{color:var(--on);background:var(--on-bg)}
+.badge.soon{color:var(--soon);background:var(--soon-bg)}
+.badge.chk{color:var(--chk);background:var(--chk-bg)}
+.badge.tba{color:var(--tba);background:var(--tba-bg)}
+.rchip{font-size:11px;font-weight:700;padding:3px 8px;border-radius:7px;background:#EEF0FE;color:var(--accent);white-space:nowrap}
+.mchip{font-size:11.5px;color:var(--sub);background:#F3F4F6;border-radius:7px;padding:3px 9px;font-weight:500}
+.mchip b{color:var(--text);font-weight:700}
+.cd{margin-top:11px;display:flex;align-items:center;gap:8px;background:var(--chk-bg);color:var(--chk);font-weight:700;font-size:13px;padding:8px 12px;border-radius:10px}
+.cd .t{font-variant-numeric:tabular-nums;margin-left:auto}
+.cd.live{background:var(--on-bg);color:var(--on)}
+.note{margin-top:10px;font-size:12.5px;line-height:1.6;color:var(--sub);background:#F8F9FA;border-radius:10px;padding:9px 11px}
+.note.alert{color:var(--chk);background:var(--chk-bg)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;border-radius:10px;padding:9px 13px;border:1px solid transparent;display:inline-flex;align-items:center;gap:5px;text-decoration:none;line-height:1;transition:.15s}
+.btn.go{background:var(--accent);color:#fff}
+.btn.go:active{background:#4338CA}
+.btn.ghost{background:var(--card);border-color:var(--line);color:var(--sub)}
+.btn.ghost:active{background:#F3F4F6}
+.empty{text-align:center;padding:60px 20px;color:var(--faint);font-size:14.5px;line-height:1.9}
+
+/* 月曆 */
+.cal-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin:8px 0 16px}
+.cal-nav button{background:var(--card);border:1px solid var(--line);color:var(--text);width:40px;height:40px;border-radius:11px;font-size:18px;cursor:pointer;font-family:inherit}
+.cal-nav .lbl{font-weight:900;font-size:18px;color:var(--text);min-width:140px;text-align:center}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-wd{text-align:center;font-size:11px;color:var(--faint);padding-bottom:4px;font-weight:700}
+.cal-cell{min-height:66px;border-radius:11px;background:var(--card);border:1px solid var(--line);padding:5px 4px;display:flex;flex-direction:column;gap:2px;font-size:12px;overflow:hidden}
+.cal-cell.empty-cell{background:transparent;border:none;min-height:0}
+.cal-cell.has{background:var(--accent-soft);border-color:transparent;cursor:pointer}
+.cal-cell.today{outline:2px solid var(--accent);outline-offset:-2px}
+.cal-cell .dnum{color:var(--sub);font-weight:700;font-size:12px}
+.cal-cell.has .dnum{color:var(--accent)}
+.cal-ev{font-size:9.5px;line-height:1.25;font-weight:700;border-radius:4px;padding:1px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cal-ev.on{color:var(--on);background:var(--on-bg)}
+.cal-ev.soon{color:var(--soon);background:var(--soon-bg)}
+.cal-ev.chk{color:var(--chk);background:var(--chk-bg)}
+.cal-ev.tba{color:var(--tba);background:var(--tba-bg)}
+.cal-more{font-size:9px;color:var(--faint);font-weight:700;padding-left:2px}
+.cal-cell.sel{background:var(--accent);border-color:var(--accent)}
+.cal-cell.sel .dnum{color:#fff}
+.cal-cell.sel .cal-ev{color:#fff;background:rgba(255,255,255,.22)}
+.cal-cell.sel .cal-more{color:rgba(255,255,255,.85)}
+.day-panel{margin-top:18px}
+.day-panel h3{font-size:15px;color:var(--text);margin-bottom:12px;font-weight:900}
+.undated-toggle{margin:20px 0 4px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);color:var(--sub);font-family:inherit;font-size:13px;font-weight:700;padding:13px 15px;border-radius:12px;cursor:pointer}
+
+footer{max-width:720px;margin:28px auto 0;padding:0 20px;font-size:11.5px;color:var(--faint);line-height:1.85}
+footer a{color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1A1D24;color:#fff;padding:12px 18px;border-radius:12px;font-size:13.5px;font-weight:500;z-index:100;box-shadow:0 8px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}
+@media (max-width:400px){.date{flex-basis:50px}.artist{font-size:15px}.cal-cell{padding:4px 3px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">TAIWAN ・ JAPAN ・ KOREA LIVE</div>
+  <h1>全台演唱會行事曆</h1>
+  <p class="meta">資料整理 <b>2026/8/8</b>｜台灣官方場次＋日韓熱門大場。票券餘量隨時變動，實際請以官方頁為準。</p>
+</header>
+
+<nav class="tabs"><div class="tabs-inner">
+  <button class="tab active" data-view="list">🎫 清單</button>
+  <button class="tab" data-view="cal">📅 月曆</button>
+  <button class="tab" data-view="my">♥ 我的追蹤 <span class="n" id="favN">0</span></button>
+</div></nav>
+
+<div class="filters" id="filterBar"><div class="filters-inner">
+  <input class="search" id="q" type="search" placeholder="搜尋藝人或場館，例如：BTS、小巨蛋、東京" aria-label="搜尋藝人或場館">
+  <div class="chip-row" id="f-status" role="group" aria-label="購票狀態">
+    <span class="chip-label">狀態</span>
+    <button class="chip active" data-v="all">全部</button><button class="chip" data-v="on">售票中</button><button class="chip" data-v="soon">即將開賣</button><button class="chip" data-v="chk">需確認餘票</button><button class="chip" data-v="tba">待公布</button>
+  </div>
+  <div class="chip-row" id="f-region" role="group" aria-label="地區">
+    <span class="chip-label">地區</span>
+    <button class="chip active" data-v="all">全部</button><button class="chip" data-v="north">北部</button><button class="chip" data-v="tao">桃園</button><button class="chip" data-v="south">高雄</button><button class="chip" data-v="jp">🇯🇵 日本</button><button class="chip" data-v="kr">🇰🇷 韓國</button>
+  </div>
+  <div class="chip-row" id="f-plat" role="group" aria-label="售票平台">
+    <span class="chip-label">平台</span>
+    <button class="chip active" data-v="all">全部</button><button class="chip" data-v="拓元">拓元</button><button class="chip" data-v="KKTIX">KKTIX</button><button class="chip" data-v="年代">年代/ibon</button><button class="chip" data-v="寬宏">寬宏</button><button class="chip" data-v="遠大">遠大</button>
+  </div>
+  <div class="count" id="count"></div>
+</div></div>
+
+<main id="app"></main>
+
+<footer>
+  台灣：拓元、KKTIX、年代售票、寬宏、遠大官方頁面。日韓：官方巡演／Pia、e+、Interpark、Yes24、Melon 等公告，部分尚未開賣的場次連結為搜尋輔助。<br>
+  「需確認餘票」＝已開賣一段時間的熱門場，是否還有票請以官方頁面為準；官方常在演出前釋出退票。<br>
+  ♥ 追蹤清單、⏰ 開賣提醒皆儲存／產生於你的裝置本機，不會上傳。
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA=[
+ {m:202608,mo:"8月",dd:"8-9",wd:"六・日",artist:"落日飛車 高雄演唱會",venue:"高雄流行音樂中心",region:"south",plat:"KKTIX",price:"1,800 ~ 4,200",status:"chk",note:"含加場共2場（8/9另一場）",url:"https://sunsetmusic.kktix.cc/events/9f2fa3c9"},
+ {m:202608,mo:"8月",dd:"9",wd:"週日",artist:"ALL(H)OURS 台北演唱會",venue:"壹D1（台北內湖）",region:"north",plat:"年代",price:"2,480 / 4,280",status:"on",note:"6/27 開賣（ERA年代系統）",url:"https://ticket.com.tw/application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1BXN83Y"},
+ {m:202608,mo:"8月",dd:"11",wd:"週二",artist:"aespa LIVE TOUR - SYNK : æXIS LINE",venue:"台北大巨蛋",region:"north",plat:"拓元",price:"2,880 ~ 7,880",status:"chk",note:"首度攻進大巨蛋，5/17 已全面開賣",url:"https://tixcraft.com/activity/detail/26_aespa"},
+ {m:202608,mo:"8月",dd:"15-16",wd:"六・日",artist:"八三夭 太空街友演唱會",venue:"台北小巨蛋",region:"north",plat:"KKTIX",price:"800 ~ 4,231",status:"chk",note:"6/6 開賣後兩日迅速完售；官方若釋出退票才有機會，請以 KKTIX 為準（官方檔名為生日趴『沒有翅膀的人』）",url:"https://kklivetw.kktix.cc/events/aa91dcc5"},
+ {m:202608,mo:"8月",dd:"15",wd:"週六",artist:"反田葉月 首次台北粉絲見面會",venue:"台北（詳見官網）",region:"north",plat:"KKTIX",price:"詳見官網",status:"on",note:"日本人氣聲優、偶像歌手首度來台",url:"https://digitalidea.kktix.cc/events/lqewf"},
+ {m:202608,mo:"8月",dd:"22-23",wd:"六・日",artist:"T.O.P（崔勝鉉）台北演唱會",venue:"林口體育館",region:"tao",plat:"拓元",price:"2,400 ~ 6,300",status:"soon",sale:"2026-08-08T12:00",note:"🔥 加場確認！8/23 加開第二場 ⏰ 8/8（六）12:00 拓元開賣；首場 7/24 已開賣；12月另有高雄場",url:"https://tixcraft.com/activity/detail/26_toptp"},
+ {m:202608,mo:"8月",dd:"22",wd:"週六",artist:"游鴻明 高雄演唱會",venue:"高雄巨蛋",region:"south",plat:"寬宏",price:"800 ~ 4,880",status:"on",note:"敵不過想念 演唱會高雄站",url:"https://kham.com.tw/application/UTK02/UTK0201_.aspx?PRODUCT_ID=P16LWGAC"},
+ {m:202608,mo:"8月",dd:"22-23",wd:"六・日",artist:"back number 台北演唱會",venue:"台北小巨蛋",region:"north",plat:"遠大",price:"800 ~ 5,280",status:"chk",note:"Grateful Yesterdays Tour 2026；抽選已結束、5/7 起一般販售",url:"https://ticketplus.com.tw/activity/255cce9d593d4a27db01f64072f4b94c"},
+ {m:202608,mo:"8月",dd:"23",wd:"週日",artist:"閻奕格 台北演唱會",venue:"Legacy TERA",region:"north",plat:"年代",price:"1,100 ~ 2,800",status:"on",note:"逃生出口 Way Out 巡迴，6/24 開賣（ibon）",url:"https://ticket.ibon.com.tw/ActivityInfo/Details/39690"},
+ {m:202608,mo:"8月",dd:"29-30",wd:"六・日",artist:"Official髭男dism 亞巡台北站",venue:"台北小巨蛋",region:"north",plat:"寬宏",price:"800 ~ 4,880",status:"chk",note:"連唱2晚，4/16 已全面開賣",url:"https://kham.com.tw/application/UTK02/UTK0201_.aspx?PRODUCT_ID=P18C4VJ0"},
+ {m:202608,mo:"8月",dd:"29-30",wd:"六・日",artist:"中島健人 IDOL1ST KENTY 亞巡台北站",venue:"Zepp New Taipei",region:"north",plat:"遠大",price:"2,800 ~ 3,200",status:"chk",note:"首次亞巡由台北打頭陣！抽選已結束、5/19 起一般販售",url:"https://ticketplus.com.tw/activity/eb3b86a0b2d7a6bf4d470e5da06ac7ed"},
+ {m:202609,mo:"9月",dd:"5-6",wd:"六・日",artist:"山田涼介 ASIA TOUR 2026 Red.Y 台北站",venue:"台北流行音樂中心 表演廳",region:"north",plat:"遠大",price:"3,480 ~ 4,980",status:"chk",note:"睽違7年攻台、亞巡首站！抽選已結束，6/17 起一般販售",url:"https://ticketplus.com.tw/activity/c3261fa6b0588597bc5e546227dce938"},
+ {m:202609,mo:"9月",dd:"5",wd:"週六",artist:"HER VOICE 高雄演唱會",venue:"高雄巨蛋",region:"south",plat:"遠大",price:"詳見官網",status:"on",note:"7/16 已於遠大全面開賣",url:"https://ticketplus.com.tw/activity/f8ea441fa03348699e42a39bf8379b99"},
+ {m:202609,mo:"9月",dd:"5",wd:"週六",artist:"ITZY 3RD WORLD TOUR〈TUNNEL VISION〉",venue:"台北小巨蛋",region:"north",plat:"拓元",price:"800 ~ 6,880",status:"on",note:"7/8 中午剛全面開賣（實名制），要搶要快",url:"https://tixcraft.com/activity/detail/26_itzytpe"},
+ {m:202609,mo:"9月",dd:"5",wd:"週六",artist:"《鳴潮》巡迴演唱會「致予新世界」",venue:"桃園會展中心-北館",region:"tao",plat:"KKTIX",price:"詳見官網",status:"on",note:"實名制，全區含 NT$20 特典",url:"https://baodaorecords.kktix.cc/events/lioeder"},
+ {m:202609,mo:"9月",dd:"5",wd:"週六",artist:"Tyson Yoshi《THE VILLAIN》台北站",venue:"Zepp New Taipei",region:"north",plat:"KKTIX",price:"2,880 ~ 3,880",status:"on",note:"7/3 開賣",url:"https://goldendeerjr.kktix.cc/events/b390f391"},
+ {m:202609,mo:"9月",dd:"5",wd:"週六",artist:"w-inds. 25週年『GOLDEN SINGLES』",venue:"高雄流行音樂中心",region:"south",plat:"年代",price:"3,280 ~ 6,280",status:"on",note:"首度高雄專場，6/24 開賣（ERA）",url:"https://ticket.com.tw/application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1BT1FIT"},
+ {m:202609,mo:"9月",dd:"11-13",wd:"五~日",artist:"IVE WORLD TOUR〈SHOW WHAT I AM〉",venue:"台北小巨蛋",region:"north",plat:"拓元",price:"800 ~ 7,800",status:"chk",note:"共3場（含加場），4月已開賣",url:"https://tixcraft.com/activity/detail/26_ive"},
+ {m:202609,mo:"9月",dd:"12",wd:"週六",artist:"劉若英 高雄演唱會",venue:"高雄巨蛋",region:"south",plat:"拓元",price:"800 ~ 4,500",status:"on",note:"[飛行日] 2026巡迴；7/18 已於拓元全面開賣",url:"https://tixcraft.com/activity/detail/26_reneliu"},
+ {m:202609,mo:"9月",dd:"12",wd:"週六",artist:"FTISLAND 高雄演唱會",venue:"高雄流行音樂中心",region:"south",plat:"年代",price:"3,880 ~ 6,580",status:"on",note:"FaTe in KAOHSIUNG；6/27 開賣（ibon）",url:"https://ticket.ibon.com.tw/ActivityInfo/Details/39703"},
+ {m:202609,mo:"9月",dd:"12",wd:"週六",artist:"潘越雲 坐看雲起時 演唱會",venue:"台北流行音樂中心 表演廳",region:"north",plat:"拓元",price:"詳見官網",status:"on",note:"4/29 拓元啟售",url:"https://tixcraft.com/activity/detail/26_michelle"},
+ {m:202609,mo:"9月",dd:"12-19",wd:"共4場",artist:"蔡琴 台北演唱會",venue:"TICC 台北國際會議中心",region:"north",plat:"年代",price:"1,680 ~ 5,580",status:"on",note:"不要告別 台北返場，含加場共4場（ibon）",url:"https://ticket.ibon.com.tw/ActivityInfo/Details/39559"},
+ {m:202609,mo:"9月",dd:"18-19",wd:"五・六",artist:"蕭煌奇 台北演唱會",venue:"台北小巨蛋",region:"north",plat:"寬宏",price:"800 ~ 4,580",status:"on",note:"〈BRAVO〉演唱會，含 6/24 加開場次",url:"https://kham.com.tw/application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1BG3E05"},
+ {m:202609,mo:"9月",dd:"19",wd:"週六",artist:"THE ROSE ROSETOPIA ASIA TOUR 高雄站",venue:"高雄流行音樂中心 海音館",region:"south",plat:"拓元",price:"詳見官網",status:"on",note:"",url:"https://tixcraft.com/activity/detail/26_therose"},
+ {m:202609,mo:"9月",dd:"19-20",wd:"六・日",artist:"李泳知 台北演唱會",venue:"台北流行音樂中心 表演廳",region:"north",plat:"拓元",price:"2,880 / 5,680",status:"chk",note:"5月已開賣",url:"https://tixcraft.com/activity/detail/26_youngji"},
+ {m:202609,mo:"9月",dd:"20",wd:"週日",artist:"Do As Infinity 27週年 LIVE TOUR 台北站",venue:"Zepp New Taipei",region:"north",plat:"拓元",price:"詳見官網",status:"on",note:"《犬夜叉》主題曲原唱組合",url:"https://tixcraft.com/activity/detail/26_dai0920"},
+ {m:202609,mo:"9月",dd:"26",wd:"週六",artist:"LANY：soft world tour 台北站",venue:"台北小巨蛋",region:"north",plat:"拓元",price:"詳見官網",status:"chk",note:"已開賣，餘票請至官方確認",url:"https://tixcraft.com/activity/detail/26_lany"},
+ {m:202609,mo:"9月",dd:"26",wd:"週六",artist:"TREASURE 高雄演唱會",venue:"高雄巨蛋",region:"south",plat:"遠大",price:"1,980 ~ 6,375",status:"on",note:"THE STAGE 2026 NEW WAV；7/19 已於遠大全面開賣",url:"https://ticketplus.com.tw/activity/e5baf60463fccb6391ae4dcb2e314978"},
+ {m:202610,mo:"10月",dd:"4",wd:"週日",artist:"2026 KPOP PRIME（SJ-D&E・SUHO・權恩妃等）",venue:"林口體育館",region:"tao",plat:"寬宏",price:"詳見官網",status:"on",note:"韓流拼盤：SUPER JUNIOR-D&E、SUHO、權恩妃、FLARE U、YOUNG POSSE 同台",url:"https://kham.com.tw/application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1C2RGU6"},
+ {m:202610,mo:"10月",dd:"9-10",wd:"五・六",artist:"優里 YUURI 2026 LIVE IN TAIPEI",venue:"台北小巨蛋",region:"north",plat:"遠大",price:"800 ~ 5,280",status:"chk",note:"8/5 已開放遠大一般販售",url:"https://ticketplus.com.tw/activity/7acedf4b414903ac17104384cb416849"},
+ {m:202610,mo:"10月",dd:"10-11",wd:"六・日",artist:"BIGBANG 出道20週年世界巡迴",venue:"台北大巨蛋",region:"north",plat:"詳見官網",price:"2,980 ~ 9,430",status:"soon",sale:"2026-08-17T10:00",note:"⏰ 8/17（一）10:00 起分階段開賣：V.I.P 官方會員 → 8/18 中國信託卡友 → 8/19 TRIP/KLOOK；全面開賣平台請鎖定官方公告（高雄場見 2027 年 2 月）",url:"https://www.tickettw.com/concert-ticket/1380"},
+ {m:202610,mo:"10月",dd:"17",wd:"週六",artist:"XG WORLD TOUR 台北站",venue:"台北小巨蛋",region:"north",plat:"寬宏",price:"800 ~ 7,990",status:"chk",note:"THE CORE 台北站；4/30 已全面開賣",url:"https://kham.com.tw/application/UTK02/UTK0201_.aspx?PRODUCT_ID=P196NO67"},
+ {m:202610,mo:"10月",dd:"18",wd:"週日",artist:"FLOW 世界巡迴（火影忍者主題曲全開）",venue:"Legacy Taipei",region:"north",plat:"遠大",price:"1,400 ~ 4,200",status:"on",note:"演出曲目全為《火影忍者》系列主題曲！6/27 開賣",url:"https://ticketplus.com.tw/"},
+ {m:202610,mo:"10月",dd:"18",wd:"週日",artist:"Charlie Puth - Whatever's Clever! World Tour",venue:"桃園陽光劇場",region:"tao",plat:"拓元",price:"詳見官網",status:"on",note:"",url:"https://tixcraft.com/activity/detail/26_cp"},
+ {m:202610,mo:"10月",dd:"24",wd:"週六",artist:"TWS 高雄演唱會",venue:"高雄巨蛋",region:"south",plat:"拓元",price:"2,080 ~ 6,680",status:"on",note:"24/7：FOR:YOU；7/19 已於拓元全面開賣",url:"https://tixcraft.com/activity/detail/26_twskh"},
+ {m:202610,mo:"10月",dd:"31",wd:"週六",artist:"藤井風 Prema World Tour 高雄站",venue:"高雄國家體育場（世運）",region:"south",plat:"KKTIX",price:"1,800 ~ 5,800",status:"chk",note:"世巡海外首站、首位登上世運的日本SOLO歌手！6/20 已開賣、6/30 曾釋出退票",url:"https://kklivetw.kktix.cc/events/34473ba4"},
+ {m:202610,mo:"10月",dd:"31-11/1",wd:"六・日",artist:"Vaundy 台北演唱會",venue:"台北小巨蛋",region:"north",plat:"遠大",price:"800 ~ 5,880",status:"chk",note:"ASIA ARENA TOUR HORO；5月抽選＋全面開賣",url:"https://ticketplus.com.tw/activity/a56fce0af2da4d41e26b2dfa34b7babc"},
+ {m:202611,mo:"11月",dd:"2",wd:"週一",artist:"傑森瑪耶茲 Jason Mraz",venue:"台北南港展覽館",region:"north",plat:"年代",price:"詳見官網",status:"on",note:"睽違七年重返亞洲開唱",url:"https://ticket.com.tw/application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1AT93WA"},
+ {m:202611,mo:"11月",dd:"13-14",wd:"五・六",artist:"木村拓哉 台北演唱會",venue:"台北流行音樂中心 表演廳",region:"north",plat:"遠大",price:"3,800 ~ 5,800",status:"chk",note:"Checkpoint in TAIPEI；7/29 已開放一般販售",url:"https://ticketplus.com.tw/activity/39e011c895a371c40416497f696652bd"},
+ {m:202611,mo:"11月",dd:"14",wd:"週六",artist:"山下智久 TOUR 2026 DREAMING 高雄場（加開下午場）",venue:"高雄流行音樂中心 海音館",region:"south",plat:"KKTIX",price:"3,200 ~ 6,600",status:"soon",sale:"2026-08-29T11:00",note:"晚上場（19:00）已完售；官方 7/30 宣布加開下午場（14:00 開演）⏰ 8/29（六）11:00 KKTIX 開賣",url:"https://kktix.com/"},
+ {m:202611,mo:"11月",dd:"19・21・22",wd:"四六日",artist:"BTS WORLD TOUR 'ARIRANG'",venue:"高雄國家體育場（世運）",region:"south",plat:"拓元",price:"2,980 ~ 9,380",status:"chk",note:"退伍後首度合體來台，6/4 已開賣（實名制），關注官方釋票",url:"https://tixcraft.com/activity/detail/26_btskns"},
+ {m:202611,mo:"11月",dd:"21-22",wd:"六・日",artist:"BABYMONSTER 台北演唱會",venue:"台北小巨蛋",region:"north",plat:"待公布",price:"尚未公布",status:"tba",note:"售票資訊待公布",url:"https://www.tickettw.com/concert-ticket/1376"},
+ {m:202612,mo:"12月",dd:"7",wd:"週一",artist:"Khalid: It's Always Summer Somewhere Tour",venue:"TICC 台北國際會議中心",region:"north",plat:"拓元",price:"詳見官網",status:"on",note:"",url:"https://tixcraft.com/activity/detail/26_khalid"},
+ {m:202612,mo:"12月",dd:"8",wd:"週二",artist:"FKJ – Tyber Tour in Taipei",venue:"Zepp New Taipei",region:"north",plat:"拓元",price:"詳見官網",status:"on",note:"",url:"https://tixcraft.com/activity/detail/26_fkj"},
+ {m:202612,mo:"12月",dd:"12-13",wd:"六・日",artist:"滅火器 高雄演唱會",venue:"高雄巨蛋",region:"south",plat:"KKTIX",price:"500 ~ 3,500",status:"soon",sale:"2026-08-08T12:00",note:"🔥 加場確認！12/13 加開第二場 ⏰ 8/8（六）12:00 KKTIX 開賣；首場 12/12 已於 7/31 開賣",url:"https://kklivetw.kktix.cc/events/8476e7a2"},
+ {m:202612,mo:"12月",dd:"12",wd:"週六",artist:"Stray Kids 台北演唱會",venue:"台北大巨蛋",region:"north",plat:"待公布",price:"尚未公布",status:"tba",note:"售票資訊待公布",url:"https://www.tickettw.com/concert-ticket/1389"},
+ {m:202612,mo:"12月",dd:"19",wd:"週六",artist:"T.O.P（崔勝鉉）高雄演唱會",venue:"高雄（詳見官網）",region:"south",plat:"待公布",price:"尚未公布",status:"tba",note:"售票資訊待公布",url:"https://www.tickettw.com/concert-ticket/1395"},
+ {m:202701,mo:"1月",dd:"15",wd:"週五",artist:"AGAINST THE CURRENT: TILL DEATH & BACK TOUR",venue:"TICC 台北國際會議中心",region:"north",plat:"拓元",price:"詳見官網",status:"on",note:"",url:"https://tixcraft.com/activity/detail/27_atc"},
+ {m:202701,mo:"1月",dd:"24",wd:"週日",artist:"魔力紅 Maroon 5 高雄演唱會",venue:"高雄國家體育場（世運）",region:"south",plat:"拓元",price:"2,500 ~ 9,700",status:"soon",sale:"2026-08-11T12:00",note:"⏰ 8/11（二）12:00 拓元優先購、8/12（三）10:00 全面開賣（8/13 Live Nation 會員場）",url:"https://tixcraft.com/activity/detail/27_maroon5"},
+ {m:202701,mo:"1月",dd:"30",wd:"週六",artist:"西城男孩 WESTLIFE 25 週年世界巡迴 高雄站",venue:"高雄巨蛋",region:"south",plat:"拓元",price:"2,980 ~ 8,680",status:"on",note:"7/22 已於拓元全面開賣；拓元為唯一官方授權平台，小心假票",url:"https://tixcraft.com/activity/detail/27_westlife"},
+ {m:202702,mo:"2月",dd:"27-28",wd:"六・日",artist:"BIGBANG 出道20週年世界巡迴 高雄場",venue:"高雄國家體育場（世運）",region:"south",plat:"待公布",price:"尚未公布",status:"tba",note:"售票資訊未公布，可先辦官方會員",url:"https://www.tickettw.com/"},
+
+ {m:202608,mo:"8月",dd:"7-8",wd:"五・六",artist:"aespa 首爾演唱會",venue:"首爾高尺天空巨蛋",region:"kr",plat:"Melon",price:"₩165,000 ~ 198,000",status:"chk",note:"SYNK:COMPLæXITY，首次高尺巨蛋單獨公演（8/7-8）",url:""},
+ {m:202608,mo:"8月",dd:"8-9",wd:"六・日",artist:"Official髭男dism 首爾演唱會",venue:"首爾 KSPO Dome（올림픽체조경기장）",region:"kr",plat:"NOL / Interpark",price:"詳見官網",status:"chk",note:"Asia Tour 2026 首爾站（8/8-9）",url:""},
+ {m:202608,mo:"8月",dd:"14-15",wd:"五・六",artist:"Young K（DAY6）首爾演唱會",venue:"仁川 Inspire Arena",region:"kr",plat:"NOL / Interpark",price:"詳見官網",status:"on",note:"solo tour 'YOUNGEST'（8/14-15）",url:""},
+ {m:202608,mo:"8月",dd:"21-23",wd:"五~日",artist:"BIGBANG 首爾演唱會",venue:"高陽綜合運動場主體育場",region:"kr",plat:"NOL / Interpark",price:"詳見官網",status:"on",note:"2026 WORLD TOUR〈XX:COSMOS〉IN SEOUL（8/21-23）",url:""},
+ {m:202608,mo:"8月",dd:"29",wd:"週六",artist:"INFINITE 首爾演唱會",venue:"仁川 Inspire Arena",region:"kr",plat:"NOL / Interpark",price:"詳見官網",status:"on",note:"INFINITE Rally V",url:""},
+ {m:202609,mo:"9月",dd:"4-6",wd:"五~日",artist:"林英雄 임영웅 首爾演唱會",venue:"高陽綜合運動場主體育場",region:"kr",plat:"NOL / Interpark",price:"詳見官網",status:"on",note:"IM HERO - THE STADIUM 2（9/4-6）",url:"https://tickets.interpark.com/contents/notice/detail/14497"},
+ {m:202609,mo:"9月",dd:"18-20",wd:"五~日",artist:"NCT 127 首爾演唱會",venue:"首爾 KSPO Dome",region:"kr",plat:"NOL / Interpark",price:"₩165,000 ~ 198,000",status:"on",note:"5TH TOUR 'NEO CITY:SEOUL - THE REDLINE'（9/18-20）",url:""},
+ {m:202609,mo:"9月",dd:"19-20",wd:"六・日",artist:"Vaundy 首爾演唱會",venue:"仁川 Inspire Arena",region:"kr",plat:"NOL",price:"詳見官網",status:"on",note:"ASIA ARENA TOUR HORO 首爾站，首次韓國公演（9/19-20）",url:"https://world.nol.com/en/ticket/places/26000240/products/26003199"},
+ {m:202609,mo:"9月",dd:"19",wd:"週六",artist:"THE FACT MUSIC AWARDS（TMA 2026）",venue:"釜山亞運會主體育場",region:"kr",plat:"Interpark / Yes24",price:"詳見官網",status:"chk",note:"2026 年度頒獎典禮",url:""},
+ {m:202611,mo:"11月",dd:"14-15",wd:"六・日",artist:"Melon Music Awards（MMA 2026）",venue:"首爾高尺天空巨蛋",region:"kr",plat:"Melon",price:"詳見官網",status:"soon",note:"年度頒獎典禮（11/14-15）",url:""},
+ {m:202612,mo:"12月",dd:"12-14",wd:"六~一",artist:"G-DRAGON 首爾演唱會",venue:"首爾高尺天空巨蛋",region:"kr",plat:"Interpark / Yes24",price:"詳見官網",status:"chk",note:"Übermensch 安可場 首爾（12/12-14）",url:""},
+ {m:202701,mo:"1月",dd:"9",wd:"週六",artist:"藤井風 Fujii Kaze 首爾演唱會",venue:"首爾高尺天空巨蛋",region:"kr",plat:"NOL / Interpark",price:"詳見官網",status:"chk",note:"Prema World Tour 首爾站",url:""},
+
+ {m:202608,mo:"8月",dd:"15",wd:"週六",artist:"SEKAI NO OWARI 東京巨蛋",venue:"東京巨蛋",region:"jp",plat:"Pia / e+ / Lawson",price:"詳見官網",status:"on",note:"DOME TOUR 2026「THE CINEMA」",url:""},
+ {m:202608,mo:"8月",dd:"22",wd:"週六",artist:"福山雅治 大阪巨蛋",venue:"京瓷大阪巨蛋",region:"jp",plat:"Pia / e+",price:"¥12,500",status:"on",note:"WE'RE BROS. TOUR 2026 巨蛋公演",url:""},
+ {m:202609,mo:"9月",dd:"5",wd:"週六",artist:"桑田佳祐 橫濱演唱會",venue:"K-Arena 橫濱",region:"jp",plat:"Pia / e+",price:"詳見官網",status:"on",note:"夏祭りツアー 2026",url:""},
+ {m:202609,mo:"9月",dd:"16",wd:"週三",artist:"INI 東京巨蛋",venue:"東京巨蛋",region:"jp",plat:"Pia / e+ / Lawson",price:"詳見官網",status:"on",note:"5TH ANNIVERSARY DOME TOUR [CITY OF LIGHTS]",url:""},
+ {m:202609,mo:"9月",dd:"22",wd:"週二",artist:"SUPER BEAVER 東京巨蛋",venue:"東京巨蛋",region:"jp",plat:"Pia / e+",price:"詳見官網",status:"on",note:"都会のラクダ DOME TOUR 2026",url:""},
+ {m:202610,mo:"10月",dd:"24",wd:"週六",artist:"YOASOBI 大阪巨蛋",venue:"京瓷大阪巨蛋",region:"jp",plat:"WESS / Pia / e+",price:"¥14,000",status:"on",note:"亞洲10都市巨蛋巡演「超惑星」2026-2027",url:"https://wess.jp/yoasobi2/"},
+ {m:202611,mo:"11月",dd:"25",wd:"週三",artist:"超特急 東京巨蛋",venue:"東京巨蛋",region:"jp",plat:"Pia / e+",price:"詳見官網",status:"on",note:"首次東京巨蛋公演",url:""},
+ {m:202612,mo:"12月",dd:"1",wd:"週二",artist:"ENHYPEN 東京巨蛋",venue:"東京巨蛋",region:"jp",plat:"Pia / e+",price:"詳見官網",status:"on",note:"WORLD TOUR 'BLOOD SAGA' IN JAPAN 日本四巨蛋",url:""},
+ {m:202612,mo:"12月",dd:"9",wd:"週三",artist:"Number_i 東京巨蛋",venue:"東京巨蛋",region:"jp",plat:"Pia / e+",price:"詳見官網",status:"on",note:"LIVE TOUR No.III",url:""},
+ {m:202612,mo:"12月",dd:"13",wd:"週六",artist:"BIGBANG 東京巨蛋",venue:"東京巨蛋",region:"jp",plat:"e+ / Pia / Lawson",price:"詳見官網",status:"chk",note:"2026 WORLD TOUR〈XX:COSMOS〉IN JAPAN（大阪京瓷同月）",url:""},
+ {m:202612,mo:"12月",dd:"19",wd:"週五",artist:"藤井風 Fujii Kaze 東京巨蛋",venue:"東京巨蛋",region:"jp",plat:"官方 / Pia / e+",price:"詳見官網",status:"on",note:"Prema World Tour（大阪京瓷12/10-13）",url:"https://hehn.fujiikaze.com/pwt/"},
+ {m:202701,mo:"1月",dd:"11",wd:"週日",artist:"BE:FIRST 東京巨蛋",venue:"東京巨蛋",region:"jp",plat:"Pia / e+",price:"詳見官網",status:"chk",note:"5th Anniversary DOME TOUR 2027",url:""},
+ {m:202701,mo:"1月",dd:"19",wd:"週一",artist:"=LOVE（イコラブ）東京巨蛋",venue:"東京巨蛋",region:"jp",plat:"Pia / e+",price:"詳見官網",status:"chk",note:"=LOVE in TOKYO DOME",url:""},
+ {m:202701,mo:"1月",dd:"27",wd:"週二",artist:"Bruno Mars 東京巨蛋",venue:"東京巨蛋",region:"jp",plat:"Pia / e+",price:"詳見官網",status:"chk",note:"The Romantic Tour in Japan",url:""},
+ {m:202701,mo:"1月",dd:"30",wd:"週五",artist:"Maroon 5 東京巨蛋",venue:"東京巨蛋",region:"jp",plat:"Pia / e+",price:"詳見官網",status:"soon",note:"世界巡迴東京站（1/30-2/2）",url:""},
+ {m:202702,mo:"2月",dd:"10",wd:"週二",artist:"XG 東京巨蛋",venue:"東京巨蛋",region:"jp",plat:"Pia / e+",price:"詳見官網",status:"soon",note:"XG WORLD TOUR 東京巨蛋",url:""},
+ {m:202702,mo:"2月",dd:"17",wd:"週二",artist:"King Gnu 東京巨蛋",venue:"東京巨蛋",region:"jp",plat:"Pia / e+",price:"詳見官網",status:"soon",note:"10th Anniversary Opening Live「KICKOFF」",url:""},
+
+ {m:209901,mo:"其他",dd:"秋季",wd:"巡迴",artist:"洪佩瑜《開了又開》巡迴演唱會",venue:"台北・台中・高雄",region:"north",plat:"KKTIX",price:"1,880 ~ 2,380",status:"on",note:"跨北中南3地",url:"https://kklivetw.kktix.cc/events/pdiewc"},
+ {m:209901,mo:"其他",dd:"中秋",wd:"檔期",artist:"鑽石舞台之夜",venue:"TICC 台北國際會議中心",region:"north",plat:"年代",price:"詳見官網",status:"on",note:"經典綜藝舞台重現",url:"https://ticket.com.tw/application/UTK01/UTK0101_06.aspx?TYPE=1&CATEGORY=205"},
+ {m:209901,mo:"其他",dd:"待定",wd:"—",artist:"工藤靜香 2026 \"Dynamic\" CONCERT in TAIPEI",venue:"台北（詳見官網）",region:"north",plat:"寬宏",price:"1,800 ~ 4,600",status:"on",note:"寬宏售票頁已上架，日期詳見官網",url:"https://kham.com.tw/application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1BU3K7Z"},
+ {m:209901,mo:"其他",dd:"待定",wd:"—",artist:"許富凱《一五一拾》台北小巨蛋演唱會",venue:"台北小巨蛋",region:"north",plat:"寬宏",price:"詳見官網",status:"on",note:"寬宏售票頁已上架，日期詳見官網",url:"https://kham.com.tw/application/UTK02/UTK0201_.aspx?PRODUCT_ID=P19G6DDA"},
+ {m:209901,mo:"其他",dd:"待定",wd:"—",artist:"KOTOKO 亞洲巡演台北站",venue:"台北西門町",region:"north",plat:"年代",price:"詳見官網",status:"on",note:"《灼眼的夏娜》經典神曲原唱",url:"https://ticket.com.tw/application/UTK01/UTK0101_06.aspx?TYPE=1&CATEGORY=205"},
+ {m:209901,mo:"其他",dd:"待定",wd:"—",artist:"Ado THE FIRST WORLD TOUR \"Wish\"",venue:"詳見官網",region:"north",plat:"遠大",price:"詳見官網",status:"chk",note:"詳細場次請見官方活動頁",url:"https://ticketplus.com.tw/activity/54fdee72c71c18cc2b694801e11e77cd"},
+ {m:209901,mo:"其他",dd:"待定",wd:"—",artist:"tuki. 1st ASIA TOUR 2026 台北站",venue:"詳見官網",region:"north",plat:"遠大",price:"詳見官網",status:"chk",note:"詳細場次請見官方活動頁",url:"https://ticketplus.com.tw/activity/83dd566cf532a22aaeae191576769119"},
+ {m:209901,mo:"其他",dd:"待定",wd:"—",artist:"YOASOBI 亞洲10城巡迴 台北站（2026-2027）",venue:"台北大巨蛋",region:"north",plat:"待公布",price:"尚未公布",status:"tba",note:"日期與售票資訊待公布",url:"https://www.tickettw.com/concert-ticket/1323"},
+];
+const STATUS={on:["售票中","on"],soon:["即將開賣","soon"],chk:["需確認餘票","chk"],tba:["待公布","tba"]};
+const REGION={north:"北部",tao:"桃園",south:"高雄",jp:"🇯🇵 日本",kr:"🇰🇷 韓國"};
+const GENERIC=new Set(["https://tixcraft.com/","https://kktix.com/","https://ticket.ibon.com.tw/","https://kham.com.tw/","https://ticketplus.com.tw/","https://ticket.com.tw/application/UTK01/UTK0101_06.aspx?TYPE=1&CATEGORY=205","https://www.tickettw.com/"]);
+const WATCH=/TWICE|MISAMO|NAYEON|JEONGYEON|MOMO|SANA|JIHYO|MINA|DAHYUN|CHAEYOUNG|TZUYU|娜璉|定延|志效|多賢|彩瑛|子瑜|平井桃|湊崎|名井/i;
+DATA.forEach((d,i)=>{d.id="e"+i+"_"+d.m;d.date=startDate(d);d.generic=(!d.url)||GENERIC.has(d.url);d.watch=WATCH.test(d.artist);});
+function startDate(d){const year=Math.floor(d.m/100),month=d.m%100;if(year>=2099||month>12)return null;const md=String(d.dd).match(/\d+/);if(!md)return null;const day=+md[0];if(day<1||day>31)return null;return new Date(year,month-1,day);}
+function shortName(d){let s=d.artist;s=s.replace(/(台北|高雄|桃園|林口|台中|台南|首爾|東京|大阪|橫濱|仁川|釜山|亞洲|亞巡).*/,'');s=s.replace(/(演唱會|見面會|音樂會|巨蛋|世界巡迴|世巡|巡迴|LIVE.*|WORLD.*|ASIA.*|DOME.*|TOUR.*|[:：《〈（(].*)/i,'');s=s.trim();return s||d.artist;}
+function ticketUrl(d){if(d.url&&!GENERIC.has(d.url))return d.url;const suf=d.region==="jp"?" チケット":d.region==="kr"?" 티켓":" 售票";return "https://www.google.com/search?q="+encodeURIComponent(d.artist.replace(/\s*(首爾|東京|大阪|橫濱|仁川|釜山)?演唱會$/,"")+suf);}
+const store=(()=>{let ok=true;try{const k="__t";localStorage.setItem(k,"1");localStorage.removeItem(k);}catch(e){ok=false;}const mem={};return{get(k){try{return ok?localStorage.getItem(k):mem[k];}catch(e){return mem[k];}},set(k,v){try{ok?localStorage.setItem(k,v):(mem[k]=v);}catch(e){mem[k]=v;}}};})();
+let favs=new Set(JSON.parse(store.get("concert_favs")||"[]"));
+function saveFavs(){store.set("concert_favs",JSON.stringify([...favs]));document.getElementById("favN").textContent=favs.size;}
+let view="list",fStatus="all",fRegion="all",fPlat="all",q="";
+function bindChips(id,setter){const box=document.getElementById(id);box.addEventListener("click",e=>{const btn=e.target.closest(".chip");if(!btn)return;box.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));btn.classList.add("active");setter(btn.dataset.v);render();});}
+bindChips("f-status",v=>fStatus=v);bindChips("f-region",v=>fRegion=v);bindChips("f-plat",v=>fPlat=v);
+document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim();render();});
+document.querySelector(".tabs-inner").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;view=b.dataset.view;document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t===b));document.getElementById("filterBar").style.display=view==="list"?"":"none";render();});
+function fmtCd(ms){if(ms<=0)return null;const s=Math.floor(ms/1000);const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),ss=s%60;if(d>0)return `${d} 天 ${h} 時 ${m} 分`;return `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(ss).padStart(2,"0")}`;}
+function card(d){const [sTxt,sCls]=STATUS[d.status];const isFav=favs.has(d.id);let cd="";if(d.sale)cd=`<div class="cd" data-sale="${d.sale}"><span>⏰ 距開賣</span><span class="t">計算中…</span></div>`;const saleBtn=d.sale?`<button class="btn ghost" data-act="ics-sale" data-id="${d.id}">⏰ 加開賣提醒</button>`:"";const showBtn=d.date?`<button class="btn ghost" data-act="ics-show" data-id="${d.id}">📅 加行事曆</button>`:"";const goTxt=d.generic?"🔍 找這場售票":"前往售票頁 →";const reg=(d.region==="jp"||d.region==="kr")?`<span class="rchip">${REGION[d.region]}</span>`:"";const wb=d.watch?`<span class="wbadge">💗 追蹤中</span>`:"";return `<div class="card${d.watch?" watch":""}" data-id="${d.id}"><div class="card-top"><div class="date"><span class="mo">${d.mo}</span><span class="dd">${d.dd}</span><span class="wd">${d.wd}</span></div><div class="head"><div class="title-row"><span class="artist">${d.artist}</span><button class="star ${isFav?"on":""}" data-act="fav" data-id="${d.id}" aria-label="追蹤">${isFav?"♥":"♡"}</button></div><div class="venue">📍 ${d.venue}</div><div class="chips">${wb}${reg}<span class="badge ${sCls}">${sTxt}</span><span class="mchip">${(d.region==="jp"||d.region==="kr"||d.price==="詳見官網"||d.price==="尚未公布")?"":"NT$ "}<b>${d.price}</b></span><span class="mchip">${d.plat}</span></div></div></div>${cd}${d.note?`<div class="note${d.status==="soon"?" alert":""}">${d.note}</div>`:""}<div class="actions"><a class="btn go" href="${ticketUrl(d)}" target="_blank" rel="noopener">${goTxt}</a>${saleBtn}${showBtn}</div></div>`;}
+function renderList(){const rows=DATA.filter(d=>{if(fStatus!=="all"&&d.status!==fStatus)return false;if(fRegion!=="all"&&d.region!==fRegion)return false;if(fPlat!=="all"&&!d.plat.includes(fPlat))return false;if(q&&!(d.artist+d.venue).toLowerCase().includes(q.toLowerCase()))return false;return true;}).sort((a,b)=>a.m-b.m);document.getElementById("count").innerHTML=`共 <b>${rows.length}</b> 場活動`;if(!rows.length)return `<div class="empty">這個組合目前沒有場次。<br>換個篩選條件，或清空搜尋再試一次。</div>`;let html="",lastKey=0;rows.forEach(d=>{if(d.m!==lastKey){html+=`<div class="month-head"><span class="m">${d.mo==="其他"?"日期待定・巡迴":Math.floor(d.m/100)+" 年 "+d.mo}</span><span class="rule"></span></div>`;lastKey=d.m;}html+=card(d);});return html;}
+function renderMy(){const rows=DATA.filter(d=>favs.has(d.id)).sort((a,b)=>a.m-b.m);if(!rows.length)return `<div class="empty">還沒有追蹤任何場次。<br>到「🎫 清單」把想搶的場點右上角 <b>♡</b>，就會出現在這裡。</div>`;let html=`<div class="month-head"><span class="m">我追蹤的 ${rows.length} 場</span><span class="rule"></span></div>`;rows.forEach(d=>html+=card(d));return html;}
+let calY=2026,calM=8;
+function renderCal(){const first=new Date(calY,calM-1,1);const startWd=first.getDay();const days=new Date(calY,calM,0).getDate();const byDay={};DATA.forEach(d=>{if(d.date&&d.date.getFullYear()===calY&&d.date.getMonth()===calM-1){(byDay[d.date.getDate()]||(byDay[d.date.getDate()]=[])).push(d);}});const today=new Date();const wdNames=["日","一","二","三","四","五","六"];let cells="";wdNames.forEach(w=>cells+=`<div class="cal-wd">${w}</div>`);for(let i=0;i<startWd;i++)cells+=`<div class="cal-cell empty-cell"></div>`;for(let day=1;day<=days;day++){const evs=byDay[day]||[];const isToday=today.getFullYear()===calY&&today.getMonth()===calM-1&&today.getDate()===day;let ev="";evs.slice(0,2).forEach(e=>ev+=`<span class="cal-ev ${e.status}">${shortName(e)}</span>`);if(evs.length>2)ev+=`<span class="cal-more">+${evs.length-2}</span>`;cells+=`<div class="cal-cell${evs.length?" has":""}${isToday?" today":""}" ${evs.length?`data-day="${day}"`:""}><span class="dnum">${day}</span>${ev}</div>`;}const undated=DATA.filter(d=>!d.date);const canPrev=!(calY===2026&&calM<=8);const canNext=!(calY===2027&&calM>=2);return `<div class="cal-nav"><button data-cal="prev" ${canPrev?"":"disabled style=opacity:.3"}>‹</button><span class="lbl">${calY} 年 ${calM} 月</span><button data-cal="next" ${canNext?"":"disabled style=opacity:.3"}>›</button></div><div class="cal-grid">${cells}</div><div class="day-panel" id="dayPanel"></div><button class="undated-toggle" id="undatedToggle">📌 日期待定 / 巡迴場次（${undated.length}）</button><div id="undatedList"></div>`;}
+function render(){const app=document.getElementById("app");if(view==="list")app.innerHTML=renderList();else if(view==="my")app.innerHTML=renderMy();else app.innerHTML=renderCal();tickCountdowns();}
+function tickCountdowns(){document.querySelectorAll(".cd[data-sale]").forEach(el=>{const t=new Date(el.dataset.sale).getTime();const left=t-Date.now();const txt=el.querySelector(".t");const f=fmtCd(left);if(f){el.classList.remove("live");txt.textContent=f;}else{el.classList.add("live");el.querySelector("span").textContent="🎫 開賣中";txt.textContent="快搶！";}});}
+setInterval(tickCountdowns,1000);
+document.getElementById("app").addEventListener("click",e=>{const actBtn=e.target.closest("[data-act]");if(actBtn){const d=DATA.find(x=>x.id===actBtn.dataset.id);const act=actBtn.dataset.act;if(act==="fav"){if(favs.has(d.id)){favs.delete(d.id);toast("已取消追蹤");}else{favs.add(d.id);toast("已加入追蹤 ♥");}saveFavs();render();}else if(act==="ics-sale"){downloadICS(icsSale(d));toast("已下載開賣提醒，開啟即可加入行事曆");}else if(act==="ics-show"){downloadICS(icsShow(d));toast("已下載演出行程，開啟即可加入行事曆");}return;}const nav=e.target.closest("[data-cal]");if(nav){if(nav.dataset.cal==="prev"){calM--;if(calM<1){calM=12;calY--;}}else{calM++;if(calM>12){calM=1;calY++;}}render();return;}const cell=e.target.closest(".cal-cell.has");if(cell){document.querySelectorAll(".cal-cell.sel").forEach(c=>c.classList.remove("sel"));cell.classList.add("sel");const day=+cell.dataset.day;const evs=DATA.filter(d=>d.date&&d.date.getFullYear()===calY&&d.date.getMonth()===calM-1&&d.date.getDate()===day);const p=document.getElementById("dayPanel");p.innerHTML=`<h3>${calM} 月 ${day} 日 ・ ${evs.length} 場</h3>`+evs.map(card).join("");p.scrollIntoView({behavior:"smooth",block:"nearest"});tickCountdowns();return;}const ut=e.target.closest("#undatedToggle");if(ut){const box=document.getElementById("undatedList");if(box.innerHTML){box.innerHTML="";}else{box.innerHTML=DATA.filter(d=>!d.date).map(card).join("");tickCountdowns();}}});
+function pad(n){return String(n).padStart(2,"0");}
+function toUTC(dt){return dt.getUTCFullYear()+pad(dt.getUTCMonth()+1)+pad(dt.getUTCDate())+"T"+pad(dt.getUTCHours())+pad(dt.getUTCMinutes())+pad(dt.getUTCSeconds())+"Z";}
+function icsWrap(body){return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//concert-tw//v2//ZH","CALSCALE:GREGORIAN",body,"END:VCALENDAR"].join("\r\n");}
+function esc(s){return String(s).replace(/[\\,;]/g,m=>"\\"+m).replace(/\n/g," ");}
+function icsSale(d){const start=new Date(d.sale);const end=new Date(start.getTime()+30*60000);const body=["BEGIN:VEVENT","UID:"+d.id+"-sale@concert","DTSTAMP:"+toUTC(new Date()),"DTSTART:"+toUTC(start),"DTEND:"+toUTC(end),"SUMMARY:🎫 "+esc(d.artist)+" 開賣","DESCRIPTION:"+esc("平台："+d.plat+"　票價 NT$ "+d.price+"\\n售票頁："+ticketUrl(d)),"LOCATION:"+esc(d.plat),"BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:明天開賣，記得準備帳號","END:VALARM","BEGIN:VALARM","TRIGGER:-PT10M","ACTION:DISPLAY","DESCRIPTION:10 分鐘後開賣！","END:VALARM","END:VEVENT"].join("\r\n");return {name:d.artist+"_開賣提醒.ics",text:icsWrap(body)};}
+function icsShow(d){const y=d.date.getFullYear(),m=pad(d.date.getMonth()+1),day=pad(d.date.getDate());const next=new Date(d.date.getTime()+86400000);const dend=next.getFullYear()+pad(next.getMonth()+1)+pad(next.getDate());const body=["BEGIN:VEVENT","UID:"+d.id+"-show@concert","DTSTAMP:"+toUTC(new Date()),"DTSTART;VALUE=DATE:"+y+m+day,"DTEND;VALUE=DATE:"+dend,"SUMMARY:🎤 "+esc(d.artist),"DESCRIPTION:"+esc("場館："+d.venue+"　票價 NT$ "+d.price+"\\n"+ticketUrl(d)),"LOCATION:"+esc(d.venue),"END:VEVENT"].join("\r\n");return {name:d.artist+"_演出.ics",text:icsWrap(body)};}
+function downloadICS(o){const blob=new Blob([o.text],{type:"text/calendar;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=o.name.replace(/[\/\\:*?"<>|]/g,"_");document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+let toastT;function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("show"),2200);}
+saveFavs();render();
+</script>
+</body>
+</html>
