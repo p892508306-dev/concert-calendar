@@ -255,6 +255,12 @@ const DATA=[
  {m:202701,mo:"1月",dd:"30",wd:"週五",artist:"Maroon 5 東京巨蛋",venue:"東京巨蛋",region:"jp",plat:"Pia / e+",price:"詳見官網",status:"soon",note:"世界巡迴東京站（1/30-2/2）",url:""},
  {m:202702,mo:"2月",dd:"10",wd:"週二",artist:"XG 東京巨蛋",venue:"東京巨蛋",region:"jp",plat:"Pia / e+",price:"詳見官網",status:"soon",note:"XG WORLD TOUR 東京巨蛋",url:""},
  {m:202702,mo:"2月",dd:"17",wd:"週二",artist:"King Gnu 東京巨蛋",venue:"東京巨蛋",region:"jp",plat:"Pia / e+",price:"詳見官網",status:"soon",note:"10th Anniversary Opening Live「KICKOFF」",url:""},
+ {m:202609,mo:"9月",dd:"5-6",wd:"六・日",artist:"木村拓哉 神戸公演",venue:"GLION ARENA KOBE（兵庫・神戸）",region:"jp",plat:"Pia",price:"詳見官網",status:"on",note:"Live Tour 2026「Checkpoint」神戸2公演（9/5・9/6）",url:"https://ticket.pia.jp/sp/lp/event.do?lpPath=takuyakimura26iph"},
+ {m:202610,mo:"10月",dd:"7",wd:"週三",artist:"木村拓哉 福岡公演",venue:"マリンメッセ福岡 A館（福岡）",region:"jp",plat:"Pia",price:"詳見官網",status:"chk",note:"「Checkpoint」福岡公演；一般發售 8 月下旬預定",url:"https://ticket.pia.jp/sp/lp/event.do?lpPath=takuyakimura26iph"},
+ {m:202610,mo:"10月",dd:"10-12",wd:"六~一",artist:"Hey! Say! JUMP 橫濱公演",venue:"橫濱 Arena（神奈川）",region:"jp",plat:"STARTO（FC先行）",price:"¥7,000",status:"chk",note:"「JUMPdate!」全5公演（10/10-12）；FC先行 8/7-13、一般 9 月下旬",url:"https://starto.jp/s/p/live/10575?tab=schedule"},
+ {m:202611,mo:"11月",dd:"21-23",wd:"六~一",artist:"木村拓哉 千葉公演",venue:"ららアリーナ東京ベイ（千葉）",region:"jp",plat:"Pia",price:"詳見官網",status:"chk",note:"「Checkpoint」千葉3公演（11/21-23）",url:"https://ticket.pia.jp/sp/lp/event.do?lpPath=takuyakimura26iph"},
+ {m:202609,mo:"9月",dd:"13",wd:"週日",artist:"山田涼介 首爾（Red.Y）",venue:"奬忠體育館 Jangchung Arena（首爾）",region:"kr",plat:"YES24",price:"₩143,000 ~ 187,000",status:"on",note:"首度個人亞洲巡演首爾站，17:00 開演；6/18 已開賣",url:"https://ticket.yes24.com/Pages/English/Perf/FnPerfDeail.aspx?IdPerf=58751"},
+ {m:202609,mo:"9月",dd:"26",wd:"週六",artist:"木村拓哉 首爾公演",venue:"INSPIRE ARENA（仁川）",region:"kr",plat:"NOL",price:"₩165,000 ~ 242,000",status:"on",note:"個人首度海外公演，「Checkpoint」巡演首爾站，已開賣",url:"https://world.nol.com/en/ticket/places/26000661/products/26008115"},
 
  {m:209901,mo:"其他",dd:"秋季",wd:"巡迴",artist:"洪佩瑜《開了又開》巡迴演唱會",venue:"台北・台中・高雄",region:"north",plat:"KKTIX",price:"1,880 ~ 2,380",status:"on",note:"跨北中南3地",url:"https://kklivetw.kktix.cc/events/pdiewc"},
  {m:209901,mo:"其他",dd:"中秋",wd:"檔期",artist:"鑽石舞台之夜",venue:"TICC 台北國際會議中心",region:"north",plat:"年代",price:"詳見官網",status:"on",note:"經典綜藝舞台重現",url:"https://ticket.com.tw/application/UTK01/UTK0101_06.aspx?TYPE=1&CATEGORY=205"},
@@ -269,7 +275,7 @@ const STATUS={on:["售票中","on"],soon:["即將開賣","soon"],chk:["需確認
 function effStatus(d){return (d.status==="soon"&&d.sale&&new Date(d.sale).getTime()<=Date.now())?"on":d.status;}
 const REGION={north:"北部",tao:"桃園",south:"高雄",jp:"🇯🇵 日本",kr:"🇰🇷 韓國"};
 const GENERIC=new Set(["https://tixcraft.com/","https://kktix.com/","https://ticket.ibon.com.tw/","https://kham.com.tw/","https://ticketplus.com.tw/","https://ticket.com.tw/application/UTK01/UTK0101_06.aspx?TYPE=1&CATEGORY=205","https://www.tickettw.com/"]);
-const WATCH=/TWICE|MISAMO|NAYEON|JEONGYEON|MOMO|SANA|JIHYO|MINA|DAHYUN|CHAEYOUNG|TZUYU|娜璉|定延|志效|多賢|彩瑛|子瑜|平井桃|湊崎|名井/i;
+const WATCH=/TWICE|MISAMO|NAYEON|JEONGYEON|MOMO|SANA|JIHYO|MINA|DAHYUN|CHAEYOUNG|TZUYU|娜璉|定延|志效|多賢|彩瑛|子瑜|平井桃|湊崎|名井|木村拓哉|Takuya Kimura|山田涼介|Ryosuke Yamada|Hey! ?Say! ?JUMP/i;
 DATA.forEach((d,i)=>{d.id="e"+i+"_"+d.m;d.date=startDate(d);d.generic=(!d.url)||GENERIC.has(d.url);d.watch=WATCH.test(d.artist);});
 function startDate(d){const year=Math.floor(d.m/100),month=d.m%100;if(year>=2099||month>12)return null;const md=String(d.dd).match(/\d+/);if(!md)return null;const day=+md[0];if(day<1||day>31)return null;return new Date(year,month-1,day);}
 function shortName(d){let s=d.artist;s=s.replace(/(台北|高雄|桃園|林口|台中|台南|首爾|東京|大阪|橫濱|仁川|釜山|亞洲|亞巡).*/,'');s=s.replace(/(演唱會|見面會|音樂會|巨蛋|世界巡迴|世巡|巡迴|LIVE.*|WORLD.*|ASIA.*|DOME.*|TOUR.*|[:：《〈（(].*)/i,'');s=s.trim();return s||d.artist;}
