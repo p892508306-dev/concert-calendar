@@ -135,7 +135,7 @@ footer a{color:var(--accent)}
 <header>
   <div class="eyebrow">TAIWAN ・ JAPAN ・ KOREA LIVE</div>
   <h1>全台演唱會行事曆</h1>
-  <p class="meta">資料整理 <b>2026/8/22</b>｜台灣官方場次＋日韓熱門大場。票券餘量隨時變動，實際請以官方頁為準。</p>
+  <p class="meta">資料整理 <b>2026/8/27</b>｜台灣官方場次＋日韓熱門大場。票券餘量隨時變動，實際請以官方頁為準。</p>
 </header>
 
 <nav class="tabs"><div class="tabs-inner">
@@ -173,10 +173,6 @@ footer a{color:var(--accent)}
 
 <script>
 const DATA=[
- {m:202608,mo:"8月",dd:"22-23",wd:"六・日",artist:"T.O.P（崔勝鉉）台北演唱會",venue:"林口體育館",region:"tao",plat:"拓元",price:"2,400 ~ 6,300",status:"soon",sale:"2026-08-08T12:00",note:"🔥 加場確認！8/23 加開第二場 ⏰ 8/8（六）12:00 拓元開賣；首場 7/24 已開賣；12月另有高雄場",url:"https://tixcraft.com/activity/detail/26_toptp"},
- {m:202608,mo:"8月",dd:"22",wd:"週六",artist:"游鴻明 高雄演唱會",venue:"高雄巨蛋",region:"south",plat:"寬宏",price:"800 ~ 4,880",status:"on",note:"敵不過想念 演唱會高雄站",url:"https://kham.com.tw/application/UTK02/UTK0201_.aspx?PRODUCT_ID=P16LWGAC"},
- {m:202608,mo:"8月",dd:"22-23",wd:"六・日",artist:"back number 台北演唱會",venue:"台北小巨蛋",region:"north",plat:"遠大",price:"800 ~ 5,280",status:"chk",note:"Grateful Yesterdays Tour 2026；抽選已結束、5/7 起一般販售",url:"https://ticketplus.com.tw/activity/255cce9d593d4a27db01f64072f4b94c"},
- {m:202608,mo:"8月",dd:"23",wd:"週日",artist:"閻奕格 台北演唱會",venue:"Legacy TERA",region:"north",plat:"年代",price:"1,100 ~ 2,800",status:"on",note:"逃生出口 Way Out 巡迴，6/24 開賣（ibon）",url:"https://ticket.ibon.com.tw/ActivityInfo/Details/39690"},
  {m:202608,mo:"8月",dd:"29-30",wd:"六・日",artist:"Official髭男dism 亞巡台北站",venue:"台北小巨蛋",region:"north",plat:"寬宏",price:"800 ~ 4,880",status:"chk",note:"連唱2晚，4/16 已全面開賣",url:"https://kham.com.tw/application/UTK02/UTK0201_.aspx?PRODUCT_ID=P18C4VJ0"},
  {m:202608,mo:"8月",dd:"29-30",wd:"六・日",artist:"中島健人 IDOL1ST KENTY 亞巡台北站",venue:"Zepp New Taipei",region:"north",plat:"遠大",price:"2,800 ~ 3,200",status:"chk",note:"首次亞巡由台北打頭陣！抽選已結束、5/19 起一般販售",url:"https://ticketplus.com.tw/activity/eb3b86a0b2d7a6bf4d470e5da06ac7ed"},
  {m:202609,mo:"9月",dd:"5-6",wd:"六・日",artist:"山田涼介 ASIA TOUR 2026 Red.Y 台北站",venue:"台北流行音樂中心 表演廳",region:"north",plat:"遠大",price:"3,480 ~ 4,980",status:"chk",note:"睽違7年攻台、亞巡首站！抽選已結束，6/17 起一般販售",url:"https://ticketplus.com.tw/activity/c3261fa6b0588597bc5e546227dce938"},
@@ -202,12 +198,13 @@ const DATA=[
  {m:202610,mo:"10月",dd:"17",wd:"週六",artist:"XG WORLD TOUR 台北站",venue:"台北小巨蛋",region:"north",plat:"寬宏",price:"800 ~ 7,990",status:"chk",note:"THE CORE 台北站；4/30 已全面開賣",url:"https://kham.com.tw/application/UTK02/UTK0201_.aspx?PRODUCT_ID=P196NO67"},
  {m:202610,mo:"10月",dd:"18",wd:"週日",artist:"FLOW 世界巡迴（火影忍者主題曲全開）",venue:"Legacy Taipei",region:"north",plat:"遠大",price:"1,400 ~ 4,200",status:"on",note:"演出曲目全為《火影忍者》系列主題曲！6/27 開賣",url:"https://ticketplus.com.tw/"},
  {m:202610,mo:"10月",dd:"18",wd:"週日",artist:"Charlie Puth - Whatever's Clever! World Tour",venue:"桃園陽光劇場",region:"tao",plat:"拓元",price:"詳見官網",status:"on",note:"",url:"https://tixcraft.com/activity/detail/26_cp"},
+ {m:202610,mo:"10月",dd:"18",wd:"週日",artist:"T-ARA Fancon 2026 in Taiwan",venue:"高雄流行音樂中心",region:"south",plat:"待公布",price:"尚未公布",status:"tba",note:"👑 睽違近10年來台！主辦 WANIN Visual 網銀國際影視；售票時間待公布（一有官方售票頁會補上）",url:""},
  {m:202610,mo:"10月",dd:"24",wd:"週六",artist:"TWS 高雄演唱會",venue:"高雄巨蛋",region:"south",plat:"拓元",price:"2,080 ~ 6,680",status:"on",note:"24/7：FOR:YOU；7/19 已於拓元全面開賣",url:"https://tixcraft.com/activity/detail/26_twskh"},
  {m:202610,mo:"10月",dd:"31",wd:"週六",artist:"藤井風 Prema World Tour 高雄站",venue:"高雄國家體育場（世運）",region:"south",plat:"KKTIX",price:"1,800 ~ 5,800",status:"chk",note:"世巡海外首站、首位登上世運的日本SOLO歌手！6/20 已開賣、6/30 曾釋出退票",url:"https://kklivetw.kktix.cc/events/34473ba4"},
  {m:202610,mo:"10月",dd:"31-11/1",wd:"六・日",artist:"Vaundy 台北演唱會",venue:"台北小巨蛋",region:"north",plat:"遠大",price:"800 ~ 5,880",status:"chk",note:"ASIA ARENA TOUR HORO；5月抽選＋全面開賣",url:"https://ticketplus.com.tw/activity/a56fce0af2da4d41e26b2dfa34b7babc"},
  {m:202611,mo:"11月",dd:"2",wd:"週一",artist:"傑森瑪耶茲 Jason Mraz",venue:"台北南港展覽館",region:"north",plat:"年代",price:"詳見官網",status:"on",note:"睽違七年重返亞洲開唱",url:"https://ticket.com.tw/application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1AT93WA"},
  {m:202611,mo:"11月",dd:"13-14",wd:"五・六",artist:"木村拓哉 台北演唱會",venue:"台北流行音樂中心 表演廳",region:"north",plat:"遠大",price:"3,800 ~ 5,800",status:"chk",note:"Checkpoint in TAIPEI；7/29 已開放一般販售",url:"https://ticketplus.com.tw/activity/39e011c895a371c40416497f696652bd"},
- {m:202611,mo:"11月",dd:"14",wd:"週六",artist:"山下智久 TOUR 2026 DREAMING 高雄場（加開下午場）",venue:"高雄流行音樂中心 海音館",region:"south",plat:"KKTIX",price:"3,200 ~ 6,600",status:"soon",sale:"2026-08-29T11:00",note:"晚上場（19:00）已完售；官方 7/30 宣布加開下午場（14:00 開演）⏰ 8/29（六）11:00 KKTIX 開賣",url:"https://kktix.com/"},
+ {m:202611,mo:"11月",dd:"14",wd:"週六",artist:"山下智久 TOUR 2026 DREAMING 高雄場（加開下午場）",venue:"高雄流行音樂中心 海音館",region:"south",plat:"KKTIX",price:"3,200 ~ 6,600",status:"soon",sale:"2026-08-29T11:00",note:"晚上場（19:00）已完售；官方 7/30 宣布加開下午場（14:00 開演）⏰ 8/29（六）11:00 KKTIX 開賣",url:"https://atc-twn.kktix.cc/events/jfdfrt8"},
  {m:202611,mo:"11月",dd:"19・21・22",wd:"四六日",artist:"BTS WORLD TOUR 'ARIRANG'",venue:"高雄國家體育場（世運）",region:"south",plat:"拓元",price:"2,980 ~ 9,380",status:"chk",note:"退伍後首度合體來台，6/4 已開賣（實名制），關注官方釋票",url:"https://tixcraft.com/activity/detail/26_btskns"},
  {m:202611,mo:"11月",dd:"21-22",wd:"六・日",artist:"BABYMONSTER 台北演唱會",venue:"台北小巨蛋",region:"north",plat:"待公布",price:"尚未公布",status:"tba",note:"售票資訊待公布",url:"https://www.tickettw.com/concert-ticket/1376"},
  {m:202612,mo:"12月",dd:"7",wd:"週一",artist:"Khalid: It's Always Summer Somewhere Tour",venue:"TICC 台北國際會議中心",region:"north",plat:"拓元",price:"詳見官網",status:"on",note:"",url:"https://tixcraft.com/activity/detail/26_khalid"},
@@ -220,7 +217,6 @@ const DATA=[
  {m:202701,mo:"1月",dd:"30",wd:"週六",artist:"西城男孩 WESTLIFE 25 週年世界巡迴 高雄站",venue:"高雄巨蛋",region:"south",plat:"拓元",price:"2,980 ~ 8,680",status:"on",note:"7/22 已於拓元全面開賣；拓元為唯一官方授權平台，小心假票",url:"https://tixcraft.com/activity/detail/27_westlife"},
  {m:202702,mo:"2月",dd:"27-28",wd:"六・日",artist:"BIGBANG 出道20週年世界巡迴 高雄場",venue:"高雄國家體育場（世運）",region:"south",plat:"詳見官網",price:"詳見官網",status:"soon",note:"確定 2/27・2/28 兩場；售票預計 9/21 開賣，可先辦官方會員",url:"https://www.tickettw.com/"},
 
- {m:202608,mo:"8月",dd:"21-23",wd:"五~日",artist:"BIGBANG 首爾演唱會",venue:"高陽綜合運動場主體育場",region:"kr",plat:"NOL / Interpark",price:"詳見官網",status:"on",note:"2026 WORLD TOUR〈XX:COSMOS〉IN SEOUL（8/21-23）",url:""},
  {m:202608,mo:"8月",dd:"29",wd:"週六",artist:"INFINITE 首爾演唱會",venue:"仁川 Inspire Arena",region:"kr",plat:"NOL / Interpark",price:"詳見官網",status:"on",note:"INFINITE Rally V",url:""},
  {m:202609,mo:"9月",dd:"4-6",wd:"五~日",artist:"林英雄 임영웅 首爾演唱會",venue:"高陽綜合運動場主體育場",region:"kr",plat:"NOL / Interpark",price:"詳見官網",status:"on",note:"IM HERO - THE STADIUM 2（9/4-6）",url:"https://tickets.interpark.com/contents/notice/detail/14497"},
  {m:202609,mo:"9月",dd:"18-20",wd:"五~日",artist:"NCT 127 首爾演唱會",venue:"首爾 KSPO Dome",region:"kr",plat:"NOL / Interpark",price:"₩165,000 ~ 198,000",status:"on",note:"5TH TOUR 'NEO CITY:SEOUL - THE REDLINE'（9/18-20）",url:""},
@@ -230,7 +226,6 @@ const DATA=[
  {m:202612,mo:"12月",dd:"12-14",wd:"六~一",artist:"G-DRAGON 首爾演唱會",venue:"首爾高尺天空巨蛋",region:"kr",plat:"Interpark / Yes24",price:"詳見官網",status:"chk",note:"Übermensch 安可場 首爾（12/12-14）",url:""},
  {m:202701,mo:"1月",dd:"9",wd:"週六",artist:"藤井風 Fujii Kaze 首爾演唱會",venue:"首爾高尺天空巨蛋",region:"kr",plat:"NOL / Interpark",price:"詳見官網",status:"chk",note:"Prema World Tour 首爾站",url:""},
 
- {m:202608,mo:"8月",dd:"22",wd:"週六",artist:"福山雅治 大阪巨蛋",venue:"京瓷大阪巨蛋",region:"jp",plat:"Pia / e+",price:"¥12,500",status:"on",note:"WE'RE BROS. TOUR 2026 巨蛋公演",url:""},
  {m:202609,mo:"9月",dd:"5",wd:"週六",artist:"桑田佳祐 橫濱演唱會",venue:"K-Arena 橫濱",region:"jp",plat:"Pia / e+",price:"詳見官網",status:"on",note:"夏祭りツアー 2026",url:""},
  {m:202609,mo:"9月",dd:"16",wd:"週三",artist:"INI 東京巨蛋",venue:"東京巨蛋",region:"jp",plat:"Pia / e+ / Lawson",price:"詳見官網",status:"on",note:"5TH ANNIVERSARY DOME TOUR [CITY OF LIGHTS]",url:""},
  {m:202609,mo:"9月",dd:"22",wd:"週二",artist:"SUPER BEAVER 東京巨蛋",venue:"東京巨蛋",region:"jp",plat:"Pia / e+",price:"詳見官網",status:"on",note:"都会のラクダ DOME TOUR 2026",url:""},
