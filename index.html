@@ -194,6 +194,7 @@ const DATA=[
  {m:202612,mo:"12月",dd:"5-6",wd:"六・日",artist:"2026 Asia Artist Awards（AAA）高雄",venue:"高雄國家體育場（世運）",region:"south",plat:"拓元",price:"1,980 ~ 6,980",status:"on",note:"🏆 K-pop 盛典；子瑜 12/5 主持！售票中（早鳥完售、每帳號每場限2張／兩日上限4張、另加 NT$200 服務費）；12/6 無加場，退票不定時釋出、多刷拓元有機會",url:""},
  {m:202612,mo:"12月",dd:"12",wd:"週六",artist:"Stray Kids 台北演唱會",venue:"台北大巨蛋",region:"north",plat:"拓元",price:"2,880 ~ 7,880",status:"on",note:"9/17 已於拓元開賣、售票中（VIP 6,880/7,880 高價位已完售，平價位仍有票）",url:""},
  {m:202612,mo:"12月",dd:"19",wd:"週六",artist:"T.O.P（崔勝鉉）高雄演唱會",venue:"高雄巨蛋",region:"south",plat:"拓元",price:"3,800 ~ 6,300",status:"soon",sale:"2026-10-04T12:00",note:"《T.O.P PRE-STUDIO 2026》；⏰ 一般公售 10/4（日）12:00 拓元（會員優先購 10/3 12:00）",url:""},
+ {m:202612,mo:"12月",dd:"26-27",wd:"六・日",artist:"Mr.Children 台北小巨蛋",venue:"台北小巨蛋",region:"north",plat:"遠大",price:"800 ~ 7,000",status:"soon",sale:"2026-10-17T12:00",note:"🆕 10/5 官宣！「Saturday in the park」睽違7年攻蛋，12/26-27 連唱兩晚；實名登記抽選 ⏰ 10/17 12:00～10/20 12:00（遠大，公開抽選、非先搶先贏）",url:""},
  {m:202701,mo:"1月",dd:"15",wd:"週五",artist:"AGAINST THE CURRENT: TILL DEATH & BACK TOUR",venue:"TICC 台北國際會議中心",region:"north",plat:"拓元",price:"詳見官網",status:"on",note:"",url:"https://tixcraft.com/activity/detail/27_atc"},
  {m:202701,mo:"1月",dd:"24",wd:"週日",artist:"魔力紅 Maroon 5 高雄演唱會",venue:"高雄國家體育場（世運）",region:"south",plat:"拓元",price:"2,500 ~ 9,700",status:"soon",sale:"2026-08-11T12:00",note:"8/11 拓元藝人優先購已開賣；8/12 Visa卡優先購、8/13 Live Nation 會員，⏰ 8/14（五）12:00 拓元全面開賣",url:"https://tixcraft.com/activity/detail/27_maroon5"},
  {m:202701,mo:"1月",dd:"30",wd:"週六",artist:"西城男孩 WESTLIFE 25 週年世界巡迴 高雄站",venue:"高雄巨蛋",region:"south",plat:"拓元",price:"2,980 ~ 8,680",status:"on",note:"7/22 已於拓元全面開賣；拓元為唯一官方授權平台，小心假票",url:"https://tixcraft.com/activity/detail/27_westlife"},
@@ -230,6 +231,7 @@ const DATA=[
  {m:209901,mo:"其他",dd:"待定",wd:"—",artist:"Ado THE FIRST WORLD TOUR \"Wish\"",venue:"詳見官網",region:"north",plat:"遠大",price:"詳見官網",status:"chk",note:"詳細場次請見官方活動頁",url:"https://ticketplus.com.tw/activity/54fdee72c71c18cc2b694801e11e77cd"},
  {m:209901,mo:"其他",dd:"待定",wd:"—",artist:"tuki. 1st ASIA TOUR 2026 台北站",venue:"詳見官網",region:"north",plat:"遠大",price:"詳見官網",status:"chk",note:"詳細場次請見官方活動頁",url:"https://ticketplus.com.tw/activity/83dd566cf532a22aaeae191576769119"},
  {m:202701,mo:"1月",dd:"9-10",wd:"六・日",artist:"YOASOBI 台北大巨蛋",venue:"台北大巨蛋",region:"north",plat:"遠大",price:"1,800 ~ 6,880",status:"soon",sale:"2026-09-17T12:00",note:"確定 2027/1/9-10（18:00 開演）；國泰CUBE卡友優先 9/16；⏰ 實名登記抽選 9/17 12:00～9/20 19:00（遠大）",url:"https://ticketplus.com.tw/"},
+ {m:202701,mo:"1月",dd:"17",wd:"週日",artist:"Blue（英國男團）高雄演唱會",venue:"高雄流行音樂中心 海音館",region:"south",plat:"待公布",price:"尚未公布",status:"tba",note:"Blue 25th Anniversary Tour 亞洲站；多家媒體載 1/17 高雄海音館，台灣官方售票頁／票價／開賣時間尚未公布（搶前再確認）",url:""},
 ];
 const STATUS={on:["售票中","on"],soon:["即將開賣","soon"],chk:["需確認餘票","chk"],tba:["待公布","tba"]};
 function effStatus(d){return (d.status==="soon"&&d.sale&&new Date(d.sale).getTime()<=Date.now())?"on":d.status;}
